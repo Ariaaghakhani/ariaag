@@ -73,7 +73,7 @@ body main .menuToggle {
 }
 body main .menuToggle input {
   position: absolute;
-  visibility: 0;
+  visibility: hidden;
   opacity: 0;
 }
 body main .menuToggle input:checked ~ .nav {
@@ -233,9 +233,11 @@ body main .menuToggle .nav > ul > li > a {
   margin: 0 auto;
   transition: 0.4s;
 }
-body main .menuToggle .nav > ul > li > a:hover {
+body main .menuToggle .nav > ul > li > a:hover, body main .menuToggle .nav > ul > li > a:focus {
   color: #868a9b;
   transition: 0.4s;
+  outline: 2px solid #868a9b;
+  outline-offset: 4px;
 }
 body main .header {
   font-family: "syne", sans-serif;
@@ -264,7 +266,6 @@ body main .header p {
   font-weight: 400;
 }
 body main .header a {
-  width: -moz-fit-content;
   width: fit-content;
   text-transform: capitalize;
   text-decoration: none;
@@ -285,8 +286,12 @@ body main .header a::after {
   border-radius: 50%;
   transition: 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
 }
-body main .header a:hover::after {
+body main .header a:hover::after, body main .header a:focus::after {
   left: calc(100% - 64px);
+}
+body main .header a:focus {
+  outline: 2px solid white;
+  outline-offset: 4px;
 }
 body main .header .header_text1 {
   transform: translateX(-10%) translateY(10%);
@@ -369,7 +374,6 @@ body main .about h2 {
   font-weight: 700;
 }
 body main .about a {
-  width: -moz-fit-content;
   width: fit-content;
   text-transform: capitalize;
   text-decoration: none;
@@ -390,8 +394,12 @@ body main .about a::after {
   border-radius: 50%;
   transition: 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
 }
-body main .about a:hover::after {
+body main .about a:hover::after, body main .about a:focus::after {
   left: calc(100% - 70px);
+}
+body main .about a:focus {
+  outline: 2px solid white;
+  outline-offset: 4px;
 }
 body main .about h6 {
   font-size: 16px;
@@ -510,7 +518,6 @@ body .testimonial h4 {
   font-weight: 700;
 }
 body .testimonial a {
-  width: -moz-fit-content;
   width: fit-content;
   text-transform: capitalize;
   text-decoration: none;
@@ -531,8 +538,12 @@ body .testimonial a::after {
   border-radius: 50%;
   transition: 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
 }
-body .testimonial a:hover::after {
+body .testimonial a:hover::after, body .testimonial a:focus::after {
   left: calc(100% - 70px);
+}
+body .testimonial a:focus {
+  outline: 2px solid white;
+  outline-offset: 4px;
 }
 body .testimonial .client {
   transform: translateY(20%);
@@ -561,8 +572,7 @@ body .testimonial .client figure {
 }
 body .testimonial .client figure img {
   width: 50px;
-  -o-object-fit: cover;
-     object-fit: cover;
+  object-fit: cover;
 }
 body .testimonial .client .quote {
   width: 25%;
@@ -582,8 +592,7 @@ body .testimonial .logoBanner {
 }
 body .testimonial .logoBanner img {
   width: 100%;
-  -o-object-fit: cover;
-     object-fit: cover;
+  object-fit: cover;
 }
 body footer {
   background-color: #212228;
@@ -610,9 +619,19 @@ body footer a {
   border-radius: 50%;
   margin: 0 10px;
   border: 1px solid rgba(134, 138, 155, 0.4);
+  transition: 0.3s ease;
+}
+body footer a:hover, body footer a:focus {
+  background-color: white;
+  color: #212228;
+  transition: 0.3s ease;
+  outline: 2px solid white;
+  outline-offset: 4px;
 }
 body footer a > i {
   text-align: center;
   align-items: center;
   font-size: 14px;
-}/*# sourceMappingURL=master.css.map */
+}
+
+/*# sourceMappingURL=master.css.map */
